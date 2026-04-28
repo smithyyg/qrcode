@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><script src="https://jsdelivr.net"></script></head>
+<body style="text-align:center;">
+    <input id="url" placeholder="输入网址" style="width:80%; margin-top:20px;">
+    <br><canvas id="qr" style="margin-top:20px;"></canvas>
+    <script>
+        const qr = new QRious({element: document.getElementById('qr'), size: 200});
+        document.getElementById('url').oninput = function() { qr.value = this.value; };
+    </script>
+</body>
+</html>
