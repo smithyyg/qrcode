@@ -1,12 +1,40 @@
 <!DOCTYPE html>
 <html>
-<head><script src="https://jsdelivr.net"></script></head>
-<body style="text-align:center;">
-    <input id="url" placeholder="输入网址" style="width:80%; margin-top:20px;">
-    <br><canvas id="qr" style="margin-top:20px;"></canvas>
+<head>
+    <meta charset="UTF-8">
+    <title>极简二维码生成器</title>
+    <!-- 修复后的 QRious 库引用 -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+<body style="text-align:center; font-family: sans-serif; background: #fdfdfd; padding-top: 50px;">
+    <div style="background:white; display:inline-block; padding:30px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+        <h3>🔗 实时二维码生成</h3>
+        <input id="url" placeholder="在此粘贴网址或文本..." 
+               style="width:250px; padding:10px; border:1px solid #ddd; border-radius:5px; outline:none;">
+        <br>
+        <div style="margin: 25px 0;">
+            <canvas id="qr"></canvas>
+        </div>
+        <p style="color: #888; font-size: 0.8rem;">扫描上方二维码 或 点击右键另存为图片</p>
+    </div>
+
     <script>
-        const qr = new QRious({element: document.getElementById('qr'), size: 200});
-        document.getElementById('url').oninput = function() { qr.value = this.value; };
+        // 初始化 QRious
+        const qr = new QRious({
+            element: document.getElementById('qr'),
+            size: 200,
+            level: 'H' // 高容错率
+        });
+
+        const input = document.getElementById('url');
+        
+        input.oninput = function() {
+            qr.value = this.value || " "; // 避免为空时显示异常
+        };
+
+        // 预设一个初始值
+        input.value = "https://google.com";
+        qr.value = input.value;
     </script>
 </body>
 </html>
